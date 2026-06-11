@@ -4,6 +4,7 @@
 
 **Team:** Jason Huang · Jazil Kalim · Gabriella Li · Sami Naeem
 
+![License](https://img.shields.io/badge/License-MIT-green)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![DVC](https://img.shields.io/badge/DVC-Data%20Versioning-945DD5)
 ![Evidently](https://img.shields.io/badge/Evidently-Monitoring-red)
