@@ -29,7 +29,7 @@ The best model (V3 Random Forest) achieves **91.4% classification accuracy** and
 
 ## Project Pipeline
 
-![Project Pipeline](presentation_screenshots/slide_07.png)
+![Project Pipeline](docs/presentation_screenshots/slide_07.png)
 
 | Step | Stage | Tools |
 |------|-------|-------|
@@ -80,7 +80,7 @@ The dataset is class-imbalanced: most days are **Stable**, with Fear and Greed e
 
 Three progressively richer feature sets are constructed and stored in the feature store:
 
-![Feature Engineering Versions](presentation_screenshots/slide_09.png)
+![Feature Engineering Versions](docs/presentation_screenshots/slide_09.png)
 
 | Version | Features | Description |
 |---------|----------|-------------|
@@ -98,7 +98,7 @@ All splits are **chronological** (80% train / 20% test) to respect temporal orde
 
 Features are versioned and stored as Parquet files locally and synced to GCP Cloud Storage. A BigQuery table acts as the feature registry, tracking metadata (version, feature count, timestamp, sample features) for each run.
 
-![Feature Store Output](presentation_screenshots/slide_10.png)
+![Feature Store Output](docs/presentation_screenshots/slide_10.png)
 
 **Key files:** `feature_store_setup.py` (local), `gcp_feature_store.py` (GCP-backed)
 
@@ -131,7 +131,7 @@ Both classification (Market Sentiment) and regression (VIX value) tasks are run 
 
 **Vertex AI Model Registry** stores trained model artifacts (XGBoost, RandomForest V3) with automated versioning and metadata in GCP Cloud Storage. RandomForest V3 was selected for production (R² = 0.94 validation, R² = 0.39 test).
 
-![Vertex AI Model Registry](presentation_screenshots/slide_18.png)
+![Vertex AI Model Registry](docs/presentation_screenshots/slide_18.png)
 
 ### 4. Model Monitoring (Evidently)
 
@@ -158,7 +158,7 @@ The production model is served via a **Vertex AI endpoint** with:
 - **Serving container:** `sklearn-cpu` optimised for Random Forest
 - **REST API:** `/predict` and `/health` endpoints with < 100ms response time
 
-![Vertex AI Deployment](presentation_screenshots/slide_19.png)
+![Vertex AI Deployment](docs/presentation_screenshots/slide_19.png)
 
 **Key files in `deployment_vertexai/`:**
 ```
@@ -199,13 +199,12 @@ DEPLOYMENT_GUIDE.md  — full step-by-step deployment instructions
 ```
 Market-Fear-Greed-Indicator/
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── params.yaml                # DVC pipeline config (splits, features, hyperparams)
 ├── data.dvc                   # DVC pointer → data/
 ├── feature_store.dvc          # DVC pointer → feature_store/
 ├── models.dvc                 # DVC pointer → models/
-├── Data.csv                   # Original raw dataset
-├── Data_new.csv               # Updated raw dataset
 │
 ├── notebooks/                 # Jupyter notebooks (run in order)
 │   ├── 1. Market_Fear_Greed_Indicator_Model.ipynb   # EDA, HGB baseline, evaluation plots
@@ -219,11 +218,18 @@ Market-Fear-Greed-Indicator/
 │   ├── evidently_monitoring.py    # Evidently monitoring (full suite)
 │   └── evidently_monitoring_v2.py # Evidently monitoring (v0.7.11 compatible)
 │
+├── data/                      # DVC-tracked datasets
+│   └── raw/                   # Raw input CSVs (git-tracked)
+│       ├── Data.csv
+│       └── Data_new.csv
+│
 ├── artifacts/                 # Model evaluation plots (calibration, errors, hex, importance)
 ├── results/                   # AutoML JSON results + FLAML logs + analysis PNGs
 ├── monitoring/                # Drift analysis, model evaluation, dashboard PNGs
-├── data/                      # Processed splits (DVC-tracked)
-├── presentation_screenshots/  # Slide renders used in this README
+│
+├── docs/                      # Project documentation and presentation materials
+│   ├── Presentation.pdf
+│   └── presentation_screenshots/
 │
 └── deployment_vertexai/       # GCP Vertex AI deployment scripts and artifacts
     ├── deploy_endpoint.py
@@ -271,6 +277,7 @@ jupyter notebook "notebooks/3. Evidently_Monitoring_Dashboard.ipynb"
 ### Running Monitoring Standalone
 
 ```python
+import sys; sys.path.insert(0, 'src')
 from evidently_monitoring_v2 import FearGreedEvidentlyMonitorV2
 monitor = FearGreedEvidentlyMonitorV2()
 summary = monitor.run_complete_monitoring()

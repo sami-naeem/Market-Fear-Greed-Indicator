@@ -1,7 +1,9 @@
 # ── DVC-tracked large artifacts ──────────────────────────────────────────────
 /feature_store
-/data
 /models
+/data/*
+!/data/raw
+!/data/raw/**
 
 # ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
