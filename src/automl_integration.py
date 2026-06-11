@@ -48,8 +48,8 @@ class FearGreedAutoML:
     """
     
     def __init__(self, models_dir: str = "models", results_dir: str = "results"):
-        # Set up paths relative to current directory (Market-Fear-Greed-Indicator)
-        self.project_root = Path(__file__).parent
+        # Project root is two levels up from src/automl_integration.py
+        self.project_root = Path(__file__).resolve().parent.parent
         self.data_dir = self.project_root / "data"
         self.feature_store_dir = self.project_root / "feature_store"
         

@@ -219,28 +219,32 @@ DEPLOYMENT_GUIDE.md  — full step-by-step deployment instructions
 
 ```
 Market-Fear-Greed-Indicator/
-├── 1. Market_Fear_Greed_Indicator_Model.ipynb   # EDA, HGB baseline, evaluation plots
-├── 2. FearGreed_Featurestore_AutoML.ipynb        # Feature store + AutoML experiments
-├── 3. Evidently_Monitoring_Dashboard.ipynb       # Drift reports and monitoring
-│
-├── feature_store_setup.py     # Local feature store (V1/V2/V3 parquet + metadata)
-├── gcp_feature_store.py       # GCP-backed feature store (GCS + BigQuery registry)
-├── automl_integration.py      # sklearn + FLAML AutoML pipeline
-├── evidently_monitoring.py    # Evidently monitoring (full suite)
-├── evidently_monitoring_v2.py # Evidently monitoring (v0.7.11 compatible)
-│
+├── README.md
+├── requirements.txt
 ├── params.yaml                # DVC pipeline config (splits, features, hyperparams)
 ├── data.dvc                   # DVC pointer → data/
 ├── feature_store.dvc          # DVC pointer → feature_store/
 ├── models.dvc                 # DVC pointer → models/
+├── Data.csv                   # Original raw dataset
+├── Data_new.csv               # Updated raw dataset
 │
-├── Data.csv                   # Original merged dataset
-├── Data_new.csv               # Updated dataset
+├── notebooks/                 # Jupyter notebooks (run in order)
+│   ├── 1. Market_Fear_Greed_Indicator_Model.ipynb   # EDA, HGB baseline, evaluation plots
+│   ├── 2. FearGreed_Featurestore_AutoML.ipynb        # Feature store + AutoML experiments
+│   └── 3. Evidently_Monitoring_Dashboard.ipynb       # Drift reports and monitoring
+│
+├── src/                       # Python source modules
+│   ├── feature_store_setup.py     # Local feature store (V1/V2/V3 parquet + metadata)
+│   ├── gcp_feature_store.py       # GCP-backed feature store (GCS + BigQuery registry)
+│   ├── automl_integration.py      # sklearn + FLAML AutoML pipeline
+│   ├── evidently_monitoring.py    # Evidently monitoring (full suite)
+│   └── evidently_monitoring_v2.py # Evidently monitoring (v0.7.11 compatible)
 │
 ├── artifacts/                 # Model evaluation plots (calibration, errors, hex, importance)
 ├── results/                   # AutoML JSON results + FLAML logs + analysis PNGs
 ├── monitoring/                # Drift analysis, model evaluation, dashboard PNGs
 ├── data/                      # Processed splits (DVC-tracked)
+├── presentation_screenshots/  # Slide renders used in this README
 │
 └── deployment_vertexai/       # GCP Vertex AI deployment scripts and artifacts
     ├── deploy_endpoint.py
@@ -276,13 +280,13 @@ Run the three notebooks in order:
 
 ```bash
 # 1. EDA, feature engineering, and HGB baseline models
-jupyter notebook "1. Market_Fear_Greed_Indicator_Model.ipynb"
+jupyter notebook "notebooks/1. Market_Fear_Greed_Indicator_Model.ipynb"
 
 # 2. Feature store setup + AutoML experiments (sklearn + FLAML)
-jupyter notebook "2. FearGreed_Featurestore_AutoML.ipynb"
+jupyter notebook "notebooks/2. FearGreed_Featurestore_AutoML.ipynb"
 
 # 3. Evidently drift monitoring and dashboard
-jupyter notebook "3. Evidently_Monitoring_Dashboard.ipynb"
+jupyter notebook "notebooks/3. Evidently_Monitoring_Dashboard.ipynb"
 ```
 
 ### Running Monitoring Standalone

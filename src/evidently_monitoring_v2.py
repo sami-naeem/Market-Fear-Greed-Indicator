@@ -38,9 +38,9 @@ class FearGreedEvidentlyMonitorV2:
     Focuses on data drift detection and model performance tracking
     """
     
-    def __init__(self, project_root: str = "."):
+    def __init__(self, project_root: str = None):
         """Initialize monitoring system"""
-        self.project_root = Path(project_root)
+        self.project_root = Path(project_root) if project_root else Path(__file__).resolve().parent.parent
         self.data_dir = self.project_root / "data"
         self.models_dir = self.project_root / "models"
         self.results_dir = self.project_root / "results"
@@ -214,7 +214,6 @@ class FearGreedEvidentlyMonitorV2:
         
         # Load feature store
         try:
-            sys.path.append(str(self.project_root))
             from feature_store_setup import FearGreedFeatureStore
             
             fs = FearGreedFeatureStore(
