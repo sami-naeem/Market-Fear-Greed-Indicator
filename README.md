@@ -57,16 +57,6 @@ Data is collected from three APIs covering five asset classes and four macroecon
 
 Each asset provides Price, Volatility, and Volume fields, yielding ~20 raw columns before feature engineering.
 
-### Exploratory Data Analysis
-
-**Feature correlations** reveal strong co-movement within equity (SPY/QQQ) and bond (TLT/HYG) clusters, while VIX shows the expected negative relationship with equity prices:
-
-![EDA Feature Correlations](presentation_screenshots/slide_04.png)
-
-**VIX distribution** is right-skewed with a long tail toward fear events. Statistical thresholds (μ = 19.33, σ = 5.43) define the three sentiment zones:
-
-![VIX Distribution](presentation_screenshots/slide_05.png)
-
 ---
 
 ## Sentiment Classification
@@ -344,8 +334,3 @@ target_engineering:
 - **Model explainability** — SHAP values for stakeholder-facing feature attribution
 - **Cost analysis** — GCP billing and cost optimisation for the automated pipeline
 
----
-
-## Repository
-
-GitHub: [https://github.com/Waveorwaves/Market-Fear-Greed-Indicator](https://github.com/Waveorwaves/Market-Fear-Greed-Indicator)
