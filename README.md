@@ -192,18 +192,6 @@ DEPLOYMENT_GUIDE.md  — full step-by-step deployment instructions
 
 **sklearn won 5/6 experiments (83.3%); FLAML won V2 classification.**
 
-### V3 Model Evaluation (Best Model)
-
-![V3 Model Evaluation](presentation_screenshots/slide_13.png)
-
-- Predictions align well in **Greed & Stable** zones (low MAE/RMSE)
-- **Fear zone** shows the largest errors — extreme volatility spikes are inherently hard to predict
-- Calibration curve indicates systematic underestimation at high VIX values
-
-**Feature importance (V3):**
-
-![Feature Importance V3](artifacts/feat_importance_best_v3_histgradientboostingregressor.png)
-
 ---
 
 ## Project Structure
